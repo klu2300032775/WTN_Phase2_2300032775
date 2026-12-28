@@ -1,91 +1,106 @@
-# Employee Management and Payroll System
+# WTN Phase 2 — 2300032775
 
-Wipro TalentNext Java Spring Boot lab and capstone. **MySQL is the only application database.** React and Angular clients, Eureka, API Gateway, JWT auth, employee, department and payroll microservices, Kafka, and a separate academic monolith. Use fictional employee data only.
+**Capstone:** Employee Management and Payroll System
 
-## 1. Clone and extract the verified source
+The complete updated source is in [WTN_Phase2_2300032775.zip](WTN_Phase2_2300032775.zip) (286 files). This supersedes the earlier checkpoint ZIPs. The archive is committed on main; the individual source files still need to be extracted and committed before university submission.
 
-The full source (including all configuration files, tests, database initialization and proof screenshots) is in Checkpoint 04. The repository's local bootstrap verifies its SHA-256 before extracting it; it does not overwrite local files or push anything remotely.
+## Submission structure (inside the final archive)
 
-```bash
-git clone https://github.com/klu2300032775/Employee-Management-and-Payroll-System.git
-cd Employee-Management-and-Payroll-System
-bash unpack-source.sh
+```text
+WTN_Phase2_2300032775/
+├── Lab_Practice_Exercises/
+│   ├── Spring_Boot/
+│   ├── Microservices/
+│   ├── MySQL/
+│   ├── React/
+│   ├── Angular/
+│   ├── NodeJS/
+│   ├── TypeScript/
+│   ├── GenAI/
+│   └── README.md
+└── Capstone_Project/
+    ├── Frontend/
+    │   ├── react-app/
+    │   └── angular-app/
+    ├── Backend/
+    ├── Database/
+    ├── documentation/
+    ├── infrastructure/
+    ├── scripts/
+    ├── tests/
+    ├── docker-compose.yml
+    └── README.md
 ```
 
-If already cloned: run `git pull origin main` then `bash unpack-source.sh`. Skip unpacking if the source folders are already present. The repository is private; authenticate with your university GitHub account.
+## 1. Clone, verify and extract the final source
 
-## 2. Prerequisites
-
-JDK 17, Maven 3.9+, Node.js 22, Docker Desktop/Compose, Git, Bash, unzip, OpenSSL. On Windows use WSL2 with Docker integration. Start Docker Desktop first.
-
-## 3. Environment and database setup
+Install Git and unzip. Use Bash (WSL on Windows) and authenticate with the KL GitHub account. Run these commands in a fresh clone only, not over existing local changes:
 
 ```bash
+git clone https://github.com/klu2300032775/WTN_Phase2_2300032775.git
+cd WTN_Phase2_2300032775
+printf '%s  %s\n' '593b293beb462986d0f9cf4e7183944b0c4bbd1e027f9ed32afffe949567bf96' 'WTN_Phase2_2300032775.zip' | sha256sum -c -
+# On macOS, substitute shasum -a 256 -c - for sha256sum -c -.
+tmp=$(mktemp -d)
+unzip -q WTN_Phase2_2300032775.zip -d "$tmp"
+cp -a "$tmp/WTN_Phase2_2300032775/." .
+```
+
+For final submission, commit the extracted source directly to GitHub:
+
+```bash
+git add -- .github .gitignore README.md Capstone_Project Lab_Practice_Exercises
+git status --short
+git commit -m "Submit WTN Phase 2 capstone and lab source files"
+git push origin main
+```
+
+Do not submit the URL until both required folders and their source files are visible on GitHub. The earlier ZIPs are historical backups and the old unpack-source.sh extracts the earlier checkpoint, not this final archive.
+
+## 2. Run locally
+
+Install a full JDK 17, Maven 3.9+, Node.js 22, Docker with Compose, and OpenSSL. Start Docker first. In the repository root:
+
+```bash
+cd Capstone_Project
 cp .env.example .env
-# Edit .env and replace example passwords with unique private secrets.
+# Edit .env and replace every password placeholder with a unique secret.
 set -a; source .env; set +a
 bash scripts/start-local.sh
 ```
 
-Keep this terminal open. This script creates RSA JWT keys, starts MySQL 8.4 and Kafka through Docker Compose, packages the backend, and launches the services. MySQL's initialization script is `infrastructure/mysql/init.sql`; on a fresh volume it creates and grants access to the five schemas: authdb, employeedb, departmentdb, payrolldb, and monolithdb. Hibernate creates the tables when the services start. No manual SQL import is necessary on a fresh install. The configured admin account is bootstrapped from .env; no password or private key should be committed.
+Leave that terminal running. This starts MySQL, Kafka, Eureka, authentication, employee, department, payroll and gateway services. MySQL schemas are initialized from Database/init.sql and Hibernate creates application tables. Never commit .env or private keys.
 
-To inspect the database from another terminal:
+In a second terminal from the repository root:
 
 ```bash
-docker compose ps
-docker compose exec mysql mysql -u wtn -p
+cd Capstone_Project/Frontend/react-app
+npm ci
+npm run dev
 ```
 
-Enter your MYSQL_PASSWORD at the prompt, then run `SHOW DATABASES;` and `USE employeedb; SHOW TABLES;`.
+Open http://localhost:5173. For Angular, from the repository root:
 
-## 4. Frontends and academic monolith
-
-Terminal 2, from the project root:
 ```bash
-cd frontend/react-app && npm ci && npm run dev
+cd Capstone_Project/Frontend/angular-app
+npm ci
+npm start
 ```
 
-Terminal 3, from the project root:
+Open http://localhost:4200. Gateway: http://localhost:8080. Eureka: http://localhost:8761. Log in using the administrator configured in the private .env.
+
+## 3. Tests and evidence
+
+From the extracted repository root:
+
 ```bash
-cd frontend/angular-app && npm ci && npm start
+mvn -f Capstone_Project/Backend/pom.xml test
+node --test Lab_Practice_Exercises/NodeJS/payroll-report.test.mjs
+npm --prefix Capstone_Project/Frontend/react-app test
+npm --prefix Capstone_Project/Frontend/react-app run build
+npm --prefix Capstone_Project/Frontend/angular-app run build
 ```
 
-Terminal 4, from the project root:
-```bash
-set -a; source .env; set +a
-cd backend && mvn -pl employee-monolith spring-boot:run
-```
+Previous live verification: 31 HTTP checks, 15 browser checks and 16 Java tests, with actual screenshots under Capstone_Project/documentation/evidence. Fresh layout validation and Node/TypeScript checks passed after reorganization; full integration runs were not repeated. See Capstone_Project/documentation/TEST_REPORT.md and SUBMISSION_LAYOUT_CHECK.md for actual evidence and limitations.
 
-| Service | Port | URL |
-|---|---:|---|
-| React | 5173 | http://localhost:5173 |
-| Angular | 4200 | http://localhost:4200 |
-| API Gateway | 8080 | http://localhost:8080/actuator/health |
-| Employee | 8081 | http://localhost:8081/swagger-ui/index.html |
-| Department | 8082 | http://localhost:8082/swagger-ui/index.html |
-| Payroll | 8083 | http://localhost:8083/swagger-ui/index.html |
-| Auth | 8084 | http://localhost:8084/auth/jwks |
-| Eureka | 8761 | http://localhost:8761 |
-| Monolith | 8090 | http://localhost:8090/swagger-ui/index.html |
-| MySQL | 3306 | MySQL client |
-| Kafka | 9092 | Kafka client |
-
-Allow service discovery time to register; retry the login after all services are ready. Sign in with the administrator configured in .env, create an employee account, link the UUID to a fictional employee record, and generate payroll (base 30000, allowances 5000, deductions 2000; net 33000).
-
-## 5. Test and stop
-
-From the project root run `mvn -f backend/pom.xml test`, `node --test labs/node/payroll-report.test.mjs`, and `npm --prefix frontend/react-app test`. For browser tests run `npm install --prefix tests/browser`, install Chromium with Playwright in tests/browser, load .env and run `node tests/browser/live-e2e.cjs`. Use a fictional demo database. Prior verification: 16 Java tests, 31 live HTTP checks, 15 browser checks across React and Angular; screenshots and logs in documentation/evidence.
-
-Stop the running application terminals with Ctrl+C. Run `docker compose down` to stop MySQL/Kafka without deleting database volumes. Do not use down -v unless intentionally resetting data.
-
-## 6. Reference documentation (available after extraction)
-
-- documentation/AUTH_SETUP.md — local MySQL and JWT setup.
-- documentation/ARCHITECTURE.md — architecture and database design.
-- documentation/API_CONTRACTS.md — REST contracts and roles.
-- documentation/LAB_SUBMISSION.md and GENAI_LAB.md — academic labs.
-- documentation/TEST_REPORT.md — evidence and limitations.
-- documentation/postman/ and documentation/sql/ — API collection and SQL examples.
-- documentation/DEPLOYMENT.md and compose.deploy.yml — proposed single-VM deployment; Docker deployment is not yet live-tested.
-
-The complete core stack passed local functional tests using real MySQL/Kafka. This is an academic payroll application, not statutory or production financial software. No cloud deployment is required for a local demo.
+Use fictional employee data only. Cloud deployment is optional and not yet verified. Deadline: 30 December 2026.
