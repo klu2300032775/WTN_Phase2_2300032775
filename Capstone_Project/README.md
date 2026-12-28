@@ -3,7 +3,7 @@
 **WTN Phase 2 — Roll number 2300032775**
 
 Repository: [WTN_Phase2_2300032775](https://github.com/klu2300032775/WTN_Phase2_2300032775).
-The repository root contains only Capstone_Project and Lab_Practice_Exercises. [Lab exercises](../Lab_Practice_Exercises/README.md) contain the completed coursework sources.
+The repository root contains the two required submission folders, Capstone_Project and Lab_Practice_Exercises, plus the submission overview README. [Lab exercises](../Lab_Practice_Exercises/README.md) contain the completed coursework sources.
 
 Wipro TalentNext Java Spring Boot lab and capstone. **MySQL is the only application database.**
 The project contains React and Angular clients, three business microservices, an authentication service,
