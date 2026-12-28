@@ -1,0 +1,14 @@
+.git
+**/target
+**/node_modules
+**/dist
+**/.angular
+.env
+.env.*
+**/.env
+**/.env.*
+keys
+**/keys
+**/*.pem
+**/*.key
+.run

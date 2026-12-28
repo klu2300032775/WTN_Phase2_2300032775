@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "WTN Payroll API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "employeeSubject",
+      "value": ""
+    },
+    {
+      "key": "loginEmail",
+      "value": ""
+    },
+    {
+      "key": "loginPassword",
+      "value": ""
+    },
+    {
+      "key": "newEmail",
+      "value": ""
+    },
+    {
+      "key": "newPassword",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Sign in (local MySQL account)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{loginEmail}}\",\n  \"password\": \"{{loginPassword}}\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"accessToken\", pm.response.json().accessToken);",
+              "pm.test(\"Login succeeded\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List user accounts (ADMIN)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/users"
+      }
+    },
+    {
+      "name": "Create employee account (ADMIN)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/users",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{newEmail}}\",\n  \"password\": \"{{newPassword}}\",\n  \"role\": \"EMPLOYEE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "GET employees",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees",
+        "header": []
+      }
+    },
+    {
+      "name": "GET employees/{{id}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "POST employees",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/employees",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeName\": \"Demo Employee\",\n  \"employeeNumber\": \"DEMO-001\",\n  \"email\": \"demo@example.com\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Analyst\",\n  \"monthlyBaseSalary\": 30000,\n  \"ownerSubject\": \"{{employeeSubject}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PUT employees/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/employees/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeName\": \"Demo Employee\",\n  \"employeeNumber\": \"DEMO-001\",\n  \"email\": \"demo@example.com\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Analyst\",\n  \"monthlyBaseSalary\": 30000,\n  \"ownerSubject\": \"{{employeeSubject}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE employees/{{id}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/employees/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "GET departments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/departments",
+        "header": []
+      }
+    },
+    {
+      "name": "GET departments/{{id}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/departments/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "POST departments",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/departments",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Engineering\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PUT departments/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/departments/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Engineering\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE departments/{{id}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/departments/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "GET payroll",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payroll",
+        "header": []
+      }
+    },
+    {
+      "name": "GET payroll/{{id}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/payroll/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "POST payroll",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/payroll",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 1,\n  \"payMonth\": \"2026-12\",\n  \"allowances\": 5000,\n  \"deductions\": 2000\n}"
+        }
+      }
+    },
+    {
+      "name": "PUT payroll/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/payroll/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 1,\n  \"payMonth\": \"2026-12\",\n  \"allowances\": 5000,\n  \"deductions\": 2000\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE payroll/{{id}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/payroll/{{id}}",
+        "header": []
+      }
+    }
+  ]
+}

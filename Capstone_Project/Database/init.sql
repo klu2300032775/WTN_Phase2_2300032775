@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS employeedb;
+CREATE DATABASE IF NOT EXISTS departmentdb;
+CREATE DATABASE IF NOT EXISTS payrolldb;
+GRANT ALL PRIVILEGES ON employeedb.* TO 'wtn'@'%';
+GRANT ALL PRIVILEGES ON departmentdb.* TO 'wtn'@'%';
+GRANT ALL PRIVILEGES ON payrolldb.* TO 'wtn'@'%';
+
+CREATE DATABASE IF NOT EXISTS monolithdb;
+GRANT ALL PRIVILEGES ON monolithdb.* TO 'wtn'@'%';
+
+CREATE DATABASE IF NOT EXISTS authdb;
+GRANT ALL PRIVILEGES ON authdb.* TO 'wtn'@'%';

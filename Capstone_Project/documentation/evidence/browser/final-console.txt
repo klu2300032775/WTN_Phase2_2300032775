@@ -1,0 +1,43 @@
+VERSION()
+8.4.13
+Database
+authdb
+departmentdb
+employeedb
+information_schema
+monolithdb
+payrolldb
+performance_schema
+READY Kafka
+READY http://localhost:8761/actuator/health
+READY http://localhost:8084/auth/jwks
+READY http://localhost:8081/actuator/health
+READY http://localhost:8082/actuator/health
+READY http://localhost:8083/actuator/health
+READY http://localhost:8080/actuator/health
+READY http://localhost:5173/
+READY http://localhost:4200/
+PASS React rejects invalid credentials
+PASS React administrator login and real dashboard counts
+PASS React creates employee account and obtains real UUID
+PASS React creates department through UI
+PASS React creates employee against MySQL
+PASS React employee edit and search
+PASS React employee detail
+PASS React creates payroll: gross 35000 and net 33000
+PASS React employee sees own payroll but cannot create or delete
+PASS React sign-out
+PASS Angular employee sign-in against same API
+PASS Angular reads same employee record and hides add action
+PASS Angular reads same net payroll value
+PASS Angular sign-out
+PASS No uncaught browser page errors
+BROWSER E2E COMPLETED
+employee_number	employee_name	designation
+E2E-272610ba	Browser Demo 272610ba	Senior Analyst
+E2E-2103a9cf	Browser Demo 2103a9cf	Senior Analyst
+employee_id	pay_month	base_salary	gross_salary	net_salary
+1	2026-12	30000.00	35000.00	33000.00
+2	2026-12	30000.00	35000.00	33000.00
+employee_id	event_type
+1	EMPLOYEE_ONBOARDED

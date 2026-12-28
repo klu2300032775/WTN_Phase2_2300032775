@@ -1,0 +1,18 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: employee-monolith
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/monolithdb
+    username: ${MYSQL_USER:wtn}
+    password: ${MYSQL_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

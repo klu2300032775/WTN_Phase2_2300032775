@@ -1,0 +1,43 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER:http://localhost:8084}
+          jwk-set-uri: ${JWT_JWKS_URI:http://localhost:8084/auth/jwks}
+          audiences: ${JWT_AUDIENCE:payroll}
+  cloud:
+    gateway:
+      routes:
+        - id: auth
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+        - id: employees
+          uri: lb://employee-service
+          predicates:
+            - Path=/api/employees/**,/api/me
+          filters:
+            - StripPrefix=1
+        - id: departments
+          uri: lb://department-service
+          predicates:
+            - Path=/api/departments/**
+          filters:
+            - StripPrefix=1
+        - id: payroll
+          uri: lb://payroll-service
+          predicates:
+            - Path=/api/payroll/**
+          filters:
+            - StripPrefix=1
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}

@@ -1,0 +1,11 @@
+{
+  "name": "wtn-payroll-browser-tests",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node live-e2e.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

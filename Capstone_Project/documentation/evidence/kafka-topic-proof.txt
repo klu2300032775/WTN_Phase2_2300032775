@@ -1,0 +1,3 @@
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+Topic: employee-events	TopicId: NKAEuquuSOuK53xqD1EgoA	PartitionCount: 1	ReplicationFactor: 1	Configs:
+	Topic: employee-events	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr:

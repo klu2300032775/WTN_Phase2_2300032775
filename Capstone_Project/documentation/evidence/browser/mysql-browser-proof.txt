@@ -1,0 +1,8 @@
+employee_number	employee_name	designation
+E2E-272610ba	Browser Demo 272610ba	Senior Analyst
+E2E-2103a9cf	Browser Demo 2103a9cf	Senior Analyst
+employee_id	pay_month	base_salary	gross_salary	net_salary
+1	2026-12	30000.00	35000.00	33000.00
+2	2026-12	30000.00	35000.00	33000.00
+employee_id	event_type
+1	EMPLOYEE_ONBOARDED

@@ -1,0 +1,32 @@
+{$APP_ORIGIN} {
+    encode gzip zstd
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Frame-Options DENY
+    }
+    handle /api/* {
+        reverse_proxy api-gateway:8080
+    }
+    handle {
+        root * /srv/react
+        try_files {path} /index.html
+        file_server
+    }
+}
+{$ANGULAR_ORIGIN} {
+    encode gzip zstd
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Frame-Options DENY
+    }
+    handle /api/* {
+        reverse_proxy api-gateway:8080
+    }
+    handle {
+        root * /srv/angular
+        try_files {path} /index.html
+        file_server
+    }
+}

@@ -1,0 +1,10 @@
+mysql_version
+8.4.13
+Database
+authdb
+departmentdb
+employeedb
+information_schema
+monolithdb
+payrolldb
+performance_schema

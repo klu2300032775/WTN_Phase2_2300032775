@@ -1,0 +1,39 @@
+PASS POST /auth/login -> 200
+PASS GET /me -> 200
+PASS GET /me -> 401
+PASS POST /auth/login -> 401
+PASS POST /auth/users -> 201
+PASS POST /auth/users -> 201
+PASS POST /auth/users -> 201
+PASS POST /auth/login -> 200
+PASS POST /auth/login -> 200
+PASS POST /auth/login -> 200
+PASS GET /me -> 200
+PASS GET /me -> 200
+PASS GET /auth/users -> 403
+PASS POST /departments -> 201
+PASS POST /departments -> 403
+PASS POST /employees -> 201
+PASS GET /employees/2 -> 200
+PASS GET /employees/2 -> 403
+PASS POST /employees -> 403
+PASS POST /payroll -> 201
+PASS payroll gross INR 35,000 and net INR 33,000
+PASS GET /payroll/1 -> 200
+PASS GET /payroll/1 -> 403
+PASS DELETE /payroll/1 -> 403
+PASS POST /payroll -> 409
+PASS GET /employees/department-lookup/2 -> 200
+PASS gateway React CORS preflight
+PASS Eureka registered: API-GATEWAY, AUTH-SERVICE, DEPARTMENT-SERVICE, EMPLOYEE-SERVICE, PAYROLL-SERVICE
+PASS real Kafka onboarding event delivered and persisted to MySQL
+PASS built frontend served on localhost:5173
+PASS built frontend served on localhost:4200
+PASS POST /employees -> 201
+PASS GET /employees/1 -> 200
+PASS PUT /employees/1 -> 200
+PASS POST /lab/payroll/1/preview -> 200
+PASS DELETE /employees/1 -> 204
+PASS GET /employees/1 -> 404
+PASS monolith CRUD and payroll preview on MySQL
+PASS 31 HTTP API checks plus payroll, Eureka, Kafka, CORS and served frontend checks

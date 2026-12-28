@@ -1,0 +1,14 @@
+employee_number	employee_name	department
+DEMO-dca6d5d2	Demo Employee	Engineering dca6d5d2
+DEMO-3821e046	Demo Employee	Engineering 3821e046
+employee_id	pay_month	base_salary	gross_salary	net_salary
+2	2026-12	30000.00	35000.00	33000.00
+employee_id	event_type
+1	EMPLOYEE_ONBOARDED
+2	EMPLOYEE_ONBOARDED
+role	account_count
+EMPLOYEE	4
+HR	2
+ADMIN	1
+pending_outbox_events
+0

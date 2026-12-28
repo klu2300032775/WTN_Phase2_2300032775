@@ -1,0 +1,11 @@
+[INFO] wtn-backend ........................................ SUCCESS [  0.002 s]
+[INFO] employee-monolith .................................. SUCCESS [ 16.709 s]
+[INFO] auth-service ....................................... SUCCESS [  4.459 s]
+[INFO] employee-service ................................... SUCCESS [  1.898 s]
+[INFO] department-service ................................. SUCCESS [  0.166 s]
+[INFO] payroll-service .................................... SUCCESS [  0.152 s]
+[INFO] eureka-server ...................................... SUCCESS [  2.337 s]
+[INFO] api-gateway ........................................ SUCCESS [  1.327 s]
+[INFO] BUILD SUCCESS
+[INFO] Total time:  33.072 s
+[INFO] Finished at: 2026-12-28T08:59:04Z

@@ -1,0 +1,65 @@
+name: Payroll build and tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: Capstone_Project/Backend/**/pom.xml
+      - run: mvn -B -f Capstone_Project/Backend/pom.xml test
+  frontends:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [react-app, angular-app]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: Capstone_Project/Frontend/${{ matrix.app }}
+      - run: npm run build
+        working-directory: Capstone_Project/Frontend/${{ matrix.app }}
+      - if: matrix.app == 'react-app'
+        run: npm test
+        working-directory: Capstone_Project/Frontend/react-app
+      - run: node --test Lab_Practice_Exercises/NodeJS/payroll-report.test.mjs
+  mysql-integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: local-test-root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=10s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: Capstone_Project/Backend/**/pom.xml
+      - run: |
+          for schema in employee_monolith_test auth_service_test employee_service_test department_service_test payroll_service_test; do
+            MYSQL_PWD=local-test-root mysql -h 127.0.0.1 -u root -e "CREATE DATABASE IF NOT EXISTS $schema;"
+          done
+          MYSQL_PWD=local-test-root mysql -h 127.0.0.1 -u root -e "CREATE USER IF NOT EXISTS 'payroll_test'@'%' IDENTIFIED BY 'local-test-only'; GRANT ALL PRIVILEGES ON employee_monolith_test.* TO 'payroll_test'@'%'; GRANT ALL PRIVILEGES ON auth_service_test.* TO 'payroll_test'@'%'; GRANT ALL PRIVILEGES ON employee_service_test.* TO 'payroll_test'@'%'; GRANT ALL PRIVILEGES ON department_service_test.* TO 'payroll_test'@'%'; GRANT ALL PRIVILEGES ON payroll_service_test.* TO 'payroll_test'@'%';"
+      - run: Capstone_Project/scripts/test-mysql.sh
+        env:
+          MYSQL_TEST_USER: payroll_test
+          MYSQL_TEST_PASSWORD: local-test-only

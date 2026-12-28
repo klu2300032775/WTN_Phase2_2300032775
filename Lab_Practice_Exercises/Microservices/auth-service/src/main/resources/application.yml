@@ -1,0 +1,25 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/authdb
+    username: ${MYSQL_USER:wtn}
+    password: ${MYSQL_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+payroll:
+  auth:
+    issuer: ${JWT_ISSUER:http://localhost:8084}
+    audience: ${JWT_AUDIENCE:payroll}
+    private-key: ${JWT_PRIVATE_KEY:file:./keys/private.pem}
+    public-key: ${JWT_PUBLIC_KEY:file:./keys/public.pem}
+    bootstrap-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    bootstrap-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
