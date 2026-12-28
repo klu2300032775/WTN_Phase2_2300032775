@@ -1,46 +1,91 @@
 # Employee Management and Payroll System
 
-Wipro TalentNext Java Spring Boot lab and capstone. **MySQL is the only application database.**
-The project contains React and Angular clients, three business microservices, an authentication service,
-Eureka discovery, API Gateway, Kafka and a separate Java monolith for academic labs.
-Authentication uses BCrypt-hashed MySQL accounts and RSA JWTs with ADMIN, HR and EMPLOYEE roles.
-Both frontends use the same Spring Boot API; no third-party authentication service is required.
+Wipro TalentNext Java Spring Boot lab and capstone. **MySQL is the only application database.** React and Angular clients, Eureka, API Gateway, JWT auth, employee, department and payroll microservices, Kafka, and a separate academic monolith. Use fictional employee data only.
 
-## Quick local setup
+## 1. Clone and extract the verified source
 
-1. Install a complete JDK 17, Maven 3.9+, Node.js 22, Docker with Compose, and OpenSSL.
-2. Copy `.env.example` to `.env`. Replace the MySQL passwords and bootstrap administrator password
-   with unique secrets; keep this file private. Set variables in your shell (for a simple shell-compatible
-   local .env file, use `set -a; source .env; set +a`).
-3. Run `scripts/start-local.sh`. It creates local RSA keys if necessary, starts MySQL/Kafka, builds the
-   Java modules and starts Eureka, auth, employee, department, payroll and gateway services.
-4. React: `cd frontend/react-app && npm ci && npm run dev`. Open http://localhost:5173.
-5. Angular alternative: `cd frontend/angular-app && npm ci && npm start`. Open http://localhost:4200.
-6. Use the first administrator from your private .env. Create HR and employee accounts in User accounts.
-   Link the employee account UUID to a fictional employee record.
-7. Launch the monolith lab separately with `cd backend && mvn -pl employee-monolith spring-boot:run`
-   on port 8090. Swagger UI is available on individual REST services.
-8. Run `mvn -f backend/pom.xml test`, `node --test labs/node/payroll-report.test.mjs` and the frontend
-   production builds. Import the Postman collection. Read documentation/TEST_REPORT.md for actual
-   verification status.
+The full source (including all configuration files, tests, database initialization and proof screenshots) is in Checkpoint 04. The repository's local bootstrap verifies its SHA-256 before extracting it; it does not overwrite local files or push anything remotely.
 
-## Deployment
+```bash
+git clone https://github.com/klu2300032775/Employee-Management-and-Payroll-System.git
+cd Employee-Management-and-Payroll-System
+bash unpack-source.sh
+```
 
-For a single-VM container deployment with HTTPS, see [deployment guide](documentation/DEPLOYMENT.md) and `compose.deploy.yml`.
+If already cloned: run `git pull origin main` then `bash unpack-source.sh`. Skip unpacking if the source folders are already present. The repository is private; authenticate with your university GitHub account.
 
-## Development documentation
-- `documentation/AUTH_SETUP.md` — local MySQL and RSA JWT setup.
-- `documentation/ARCHITECTURE.md` — architecture and database design.
-- `documentation/API_CONTRACTS.md` — API contract and role matrix.
-- `documentation/LAB_SUBMISSION.md` — day-wise course adaptation and demonstration guide.
-- `documentation/GENAI_LAB.md` — GenAI exercises.
-- `documentation/TEST_REPORT.md` — actual test evidence and limits.
-- `documentation/postman/` and `documentation/sql/` — API collection and SQL examples.
-- `scripts/smoke-live.sh` — read-only live checks using a test user JWT.
+## 2. Prerequisites
 
-The React and Angular /lab pages provide fictional learning examples. The development-only payroll
-calculation is not statutory or financial software. Use fictional data. Runtime testing requires a
-working local Docker/MySQL/Kafka setup. The GitHub Actions workflow runs only when the extracted
-source tree is committed, not when the ZIP alone is uploaded.
+JDK 17, Maven 3.9+, Node.js 22, Docker Desktop/Compose, Git, Bash, unzip, OpenSSL. On Windows use WSL2 with Docker integration. Start Docker Desktop first.
 
-Repository: https://github.com/klu2300032775/Employee-Management-and-Payroll-System
+## 3. Environment and database setup
+
+```bash
+cp .env.example .env
+# Edit .env and replace example passwords with unique private secrets.
+set -a; source .env; set +a
+bash scripts/start-local.sh
+```
+
+Keep this terminal open. This script creates RSA JWT keys, starts MySQL 8.4 and Kafka through Docker Compose, packages the backend, and launches the services. MySQL's initialization script is `infrastructure/mysql/init.sql`; on a fresh volume it creates and grants access to the five schemas: authdb, employeedb, departmentdb, payrolldb, and monolithdb. Hibernate creates the tables when the services start. No manual SQL import is necessary on a fresh install. The configured admin account is bootstrapped from .env; no password or private key should be committed.
+
+To inspect the database from another terminal:
+
+```bash
+docker compose ps
+docker compose exec mysql mysql -u wtn -p
+```
+
+Enter your MYSQL_PASSWORD at the prompt, then run `SHOW DATABASES;` and `USE employeedb; SHOW TABLES;`.
+
+## 4. Frontends and academic monolith
+
+Terminal 2, from the project root:
+```bash
+cd frontend/react-app && npm ci && npm run dev
+```
+
+Terminal 3, from the project root:
+```bash
+cd frontend/angular-app && npm ci && npm start
+```
+
+Terminal 4, from the project root:
+```bash
+set -a; source .env; set +a
+cd backend && mvn -pl employee-monolith spring-boot:run
+```
+
+| Service | Port | URL |
+|---|---:|---|
+| React | 5173 | http://localhost:5173 |
+| Angular | 4200 | http://localhost:4200 |
+| API Gateway | 8080 | http://localhost:8080/actuator/health |
+| Employee | 8081 | http://localhost:8081/swagger-ui/index.html |
+| Department | 8082 | http://localhost:8082/swagger-ui/index.html |
+| Payroll | 8083 | http://localhost:8083/swagger-ui/index.html |
+| Auth | 8084 | http://localhost:8084/auth/jwks |
+| Eureka | 8761 | http://localhost:8761 |
+| Monolith | 8090 | http://localhost:8090/swagger-ui/index.html |
+| MySQL | 3306 | MySQL client |
+| Kafka | 9092 | Kafka client |
+
+Allow service discovery time to register; retry the login after all services are ready. Sign in with the administrator configured in .env, create an employee account, link the UUID to a fictional employee record, and generate payroll (base 30000, allowances 5000, deductions 2000; net 33000).
+
+## 5. Test and stop
+
+From the project root run `mvn -f backend/pom.xml test`, `node --test labs/node/payroll-report.test.mjs`, and `npm --prefix frontend/react-app test`. For browser tests run `npm install --prefix tests/browser`, install Chromium with Playwright in tests/browser, load .env and run `node tests/browser/live-e2e.cjs`. Use a fictional demo database. Prior verification: 16 Java tests, 31 live HTTP checks, 15 browser checks across React and Angular; screenshots and logs in documentation/evidence.
+
+Stop the running application terminals with Ctrl+C. Run `docker compose down` to stop MySQL/Kafka without deleting database volumes. Do not use down -v unless intentionally resetting data.
+
+## 6. Reference documentation (available after extraction)
+
+- documentation/AUTH_SETUP.md — local MySQL and JWT setup.
+- documentation/ARCHITECTURE.md — architecture and database design.
+- documentation/API_CONTRACTS.md — REST contracts and roles.
+- documentation/LAB_SUBMISSION.md and GENAI_LAB.md — academic labs.
+- documentation/TEST_REPORT.md — evidence and limitations.
+- documentation/postman/ and documentation/sql/ — API collection and SQL examples.
+- documentation/DEPLOYMENT.md and compose.deploy.yml — proposed single-VM deployment; Docker deployment is not yet live-tested.
+
+The complete core stack passed local functional tests using real MySQL/Kafka. This is an academic payroll application, not statutory or production financial software. No cloud deployment is required for a local demo.
